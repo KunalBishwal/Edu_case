@@ -1,0 +1,382 @@
+/* ===== RESET & BASE ===== */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #e8e8e8;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== APP WRAPPER ===== */
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px 0;
+}
+
+.mobile-container {
+  width: 375px;
+  min-height: 700px;
+  background-color: #f7f8f9;
+  border-radius: 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== WELCOME PAGE ===== */
+.welcome-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 700px;
+  padding: 30px 24px 30px;
+}
+
+.welcome-spacer {
+  flex: 1;
+}
+
+.welcome-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1d1d1d;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.welcome-subtitle {
+  font-size: 16px;
+  color: #8e8e8e;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.welcome-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  transition: opacity 0.2s ease;
+}
+
+.btn:hover {
+  opacity: 0.92;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #6c25be, #7b3fce);
+  color: #ffffff;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #c3a5e4, #c9aee8);
+  color: #1d1d1d;
+}
+
+.btn-disabled {
+  background: #cbcbcb;
+  color: #ffffff;
+  cursor: default;
+}
+
+.btn-disabled:hover {
+  opacity: 1;
+}
+
+/* ===== LOGIN PAGE ===== */
+.login-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+  padding: 32px 24px 30px;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1d1d1d;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+
+.login-subtitle {
+  font-size: 16px;
+  color: #8e8e8e;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.login-btn-wrapper {
+  margin-top: 6px;
+}
+
+/* ===== INPUT GROUP ===== */
+.input-group {
+  border: 1.5px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 0 14px 12px;
+  margin: 0;
+  background-color: transparent;
+}
+
+.input-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #6c25be;
+  padding: 0 4px;
+  margin-left: -4px;
+}
+
+.input-label .required {
+  color: #e74c3c;
+}
+
+.input-field {
+  width: 100%;
+  padding: 4px 0;
+  border: none;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  background-color: transparent;
+  outline: none;
+}
+
+.input-field::placeholder {
+  color: #b8b8b8;
+}
+
+.input-group:focus-within {
+  border-color: #6c25be;
+}
+
+/* ===== REGISTER PAGE ===== */
+.register-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+  padding: 32px 24px 30px;
+}
+
+.register-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1d1d1d;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.radio-group {
+  margin-top: 4px;
+}
+
+.radio-group-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1d1d1d;
+  margin-bottom: 12px;
+}
+
+.radio-group-label .required {
+  color: #e74c3c;
+}
+
+.radio-options {
+  display: flex;
+  gap: 30px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.radio-option input[type="radio"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid #c8c8c8;
+  border-radius: 50%;
+  position: relative;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.radio-option input[type="radio"]:checked {
+  border-color: #6c25be;
+}
+
+.radio-option input[type="radio"]:checked::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  background-color: #6c25be;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.radio-option span {
+  font-size: 15px;
+  color: #333;
+}
+
+.register-spacer {
+  flex: 1;
+  min-height: 80px;
+}
+
+.register-btn-wrapper {
+  margin-top: 10px;
+  padding-bottom: 10px;
+}
+
+/* ===== ACCOUNT PAGE ===== */
+.account-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+}
+
+.account-header {
+  padding: 20px 22px 22px;
+  border-bottom: 1px solid #e8e8e8;
+  background-color: #ffffff;
+}
+
+.account-header-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1d1d1d;
+}
+
+.account-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #ededed;
+}
+
+.account-profile {
+  padding: 22px;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.profile-avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-camera-icon {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 22px;
+  height: 22px;
+  background-color: #6c25be;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ededed;
+}
+
+.profile-camera-icon svg {
+  width: 11px;
+  height: 11px;
+  fill: #ffffff;
+}
+
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.profile-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1d;
+}
+
+.profile-email {
+  font-size: 13px;
+  color: #666;
+}
+
+.profile-description {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #555;
+  margin-top: 2px;
+}
+
+.account-divider {
+  border: none;
+  border-top: 2px dashed #d0d0d0;
+  margin: 0;
+}
+
+.account-divider-bottom {
+  margin-bottom: 40px;
+}
+
+.account-spacer {
+  flex: 1;
+}
